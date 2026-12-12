@@ -1,0 +1,10 @@
+package {
+    name = "num_rational"
+    version = "0.1.0"
+    license = "MIT"
+}
+dependencies {}
+dev_dependencies {}
+build { entry = "num_rational.k" output = "build" }
+test { directory = "tests" }
+verification { directory = "verification" }
