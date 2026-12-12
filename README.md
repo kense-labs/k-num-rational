@@ -1,9 +1,22 @@
 # k-num-rational
 
-**规划中 · Planned** · K0164 · P2 · [MIT](LICENSE)
+K0164 · 有理数 · **实验性实现** · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
-K 语言的有理数库，属于「基础库 / 精确数值」。当前提供设计和验收计划，尚无可导入实现或已通过的测试。
+i64 分子分母约分，分母取正，零规范化为 0/1。以无符号幅值处理最小负数，仅在约分后判断可表示性。对正分母分数用连分数比较，避免交叉乘积溢出。不提供任意精度分数。
 
-[独立设计](DESIGN.md) · [接口规划](API.md) · [验收用例](ACCEPTANCE.md) · [同领域清单](https://github.com/kense-labs/kense/tree/main/ecosystem/tracks/num.md) · [生态主仓库](https://github.com/kense-labs/kense/tree/main/ecosystem)
+## 使用与验证
 
-This is a proposed K library. No runtime or release is available yet.
+在消费项目运行 `k add kense-labs/k-num-rational` 和 `k lock`，然后在源码中使用 `import num_rational;`。
+
+[实现](num_rational.k) · [端到端示例](tests/e2e.k) · [验证记录与反例](verification/README.md)
+
+~~~sh
+k install --locked --offline
+k test --locked --offline
+k verify
+k build --locked --offline
+~~~
+
+19 个含正负边界的数两两配对，以 Python Fraction 离线生成分子、分母和错误码常量，检查 361 种组合与失败保留。端到端另核对极值比较及 14161 组小整数分数比较。
+
+[设计](DESIGN.md)、[接口草案](API.md)和[验收规划](ACCEPTANCE.md)保留立项时的约定。已验证边界以当前证据为准。
