@@ -1,6 +1,6 @@
 package {
     name = "num_rational"
-    version = "0.2.0"
+    version = "0.2.1"
     license = "MIT"
     edition = "2026"
     description = "K0164 K 有理数 (基础库 / 精确数值)"
