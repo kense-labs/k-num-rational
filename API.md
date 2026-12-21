@@ -3,8 +3,15 @@
 建议导入名为 `num_rational`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-reduce_fraction(input, options) -> Result
-rational_diagnostic(error) -> Diagnostic
+reduce_fraction(n, d, out) -> i64
+compare(a, b, out) -> bool
+add(a, b, out) -> i64
+sub(a, b, out) -> i64
+mul(a, b, out) -> i64
+div(a, b, out) -> i64
+neg(a, out) -> i64
+recip(a, out) -> i64
+rational_diagnostic(rc) -> const u8[:]
 ```
 
 | 契约 | 含义 |

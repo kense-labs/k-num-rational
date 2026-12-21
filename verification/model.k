@@ -11,4 +11,22 @@ fn main() {
     var k = 0; for n in xs { for d in xs { var a = num_rational::Fraction { numerator: 11, denominator: 13 }; let rc = num_rational::reduce_fraction(n, d, a);
         law(k, codes[k] == 0, rc == 0, rc == codes[k] && a.numerator == nums[k] && a.denominator == dens[k]); k += 1;
     } }
+    for i in 30 {
+        var fa = num_rational::Fraction { .. }; var fb = num_rational::Fraction { .. };
+        var s = num_rational::Fraction { .. }; var d = num_rational::Fraction { .. };
+        var m = num_rational::Fraction { .. }; var q = num_rational::Fraction { .. };
+        var ng = num_rational::Fraction { .. }; var rc_f = num_rational::Fraction { .. };
+        let ok = num_rational::reduce_fraction(i - 15, 6, fa) == 0
+            && num_rational::reduce_fraction(1, (i % 5) + 1, fb) == 0
+            && num_rational::add(fa, fb, s) == 0
+            && num_rational::sub(s, fb, d) == 0
+            && num_rational::mul(fa, fb, m) == 0
+            && num_rational::div(m, fb, q) == 0
+            && num_rational::neg(fa, ng) == 0
+            && num_rational::recip(fb, rc_f) == 0;
+        let post = d.numerator == fa.numerator && d.denominator == fa.denominator
+            && q.numerator == fa.numerator && q.denominator == fa.denominator
+            && ng.numerator == -fa.numerator && rc_f.numerator == fb.denominator;
+        law(k + i, true, ok, post);
+    }
 }

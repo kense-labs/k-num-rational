@@ -13,5 +13,14 @@ fn main() {
         let p = i - 8; let q = j - 8; assert(num_rational::reduce_fraction(p, x, a) == 0 && num_rational::reduce_fraction(q, y, b) == 0 && num_rational::compare(a, b, c));
         assert(c == (if p * y < q * x { -1 } else { if p * y == q * x { 0 } else { 1 } }));
     } } } }
+    var r = num_rational::Fraction { .. };
+    assert(num_rational::reduce_fraction(1, 2, a) == 0 && num_rational::reduce_fraction(1, 3, b) == 0);
+    assert(num_rational::add(a, b, r) == 0 && r.numerator == 5 && r.denominator == 6);
+    assert(num_rational::sub(a, b, r) == 0 && r.numerator == 1 && r.denominator == 6);
+    assert(num_rational::mul(a, b, r) == 0 && r.numerator == 1 && r.denominator == 6);
+    assert(num_rational::div(a, b, r) == 0 && r.numerator == 3 && r.denominator == 2);
+    assert(num_rational::neg(a, r) == 0 && r.numerator == -1 && r.denominator == 2);
+    assert(num_rational::recip(b, r) == 0 && r.numerator == 3 && r.denominator == 1);
+    assert(num_rational::recip(num_rational::Fraction { 0, 1 }, r) == 1);
     print("E2E OK");
 }

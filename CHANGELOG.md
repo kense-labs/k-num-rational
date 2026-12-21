@@ -2,6 +2,11 @@
 
 All notable changes to `k-num-rational` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.3.0] - 2026-12-21
+
+### Added
+- Added `add`, `sub`, `mul`, `div`, `neg`, and `recip` with GCD pre-reduction and overflow checking.
+
 ## [0.2.2] - 2026-12-21
 
 ### Performance & Verification
