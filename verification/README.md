@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `6d70b1ca4e8613def29f2da4d0f3e183aa8edbcd`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `aaaf7e4ba273746e3b78d3cf863b225df64fcffb`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为i64 分子分母约分，分母取正，零规范化为 0/1。以无符号幅值处理最小负数，仅在约分后判断可表示性。对正分母分数用连分数比较，避免交叉乘积溢出。不提供任意精度分数。
-- [独立判据及枚举](model.k) 生成 361 个观察值，期望为真的有 326 个，为假的有 35 个。
+- [独立判据及枚举](model.k) 生成 391 个观察值，期望为真的有 356 个，为假的有 35 个。
 - 输入边界为19 个含正负边界的数两两配对，以 Python Fraction 离线生成分子、分母和错误码常量，检查 361 种组合与失败保留。端到端另核对极值比较及 14161 组小整数分数比较。
-- 契约文件 SHA-256 为 `d8852a5a8c581816d406d249ba57b8d2c964a129e937a308285ebf00bd633db5`。
+- 契约文件 SHA-256 为 `83eebd85acc33dc62332f59832c8a5f6c7cc5d47a7036833811b9a084fb5b8b4`。
 
 ## 结果
 
 ```text
-states: 721 generated, 361 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=360 Evaluate=360
+states: 781 generated, 391 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=390 Evaluate=390
 VERDICT: PASS
-states: 723 generated, 362 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=361 Evaluate=361
+states: 783 generated, 392 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=391 Evaluate=391
 VERDICT: PASS
 ```
 
